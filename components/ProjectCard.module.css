@@ -1,0 +1,110 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  transition: border-color 300ms var(--ease), transform 300ms var(--ease);
+}
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* Image éventuelle : 16:10, collée en haut de la carte. */
+.media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: -32px -32px 8px;
+  overflow: hidden;
+  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.media img { object-fit: cover; }
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.wide .title { font-size: 36px; }
+
+.description {
+  color: var(--text-2);
+  max-width: 62ch;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+  padding-top: 6px;
+}
+.fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  min-width: 0;
+}
+.factValue {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 2.4vw, 32px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.wide .factValue { font-size: clamp(30px, 2.8vw, 40px); }
+
+.footer {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 767px) {
+  .card { padding: 24px; }
+  .media { margin: -24px -24px 6px; }
+  .title,
+  .wide .title { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover { transform: none; }
+}

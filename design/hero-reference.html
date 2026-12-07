@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette de référence — Hero · Léon Manko</title>
+<!--
+  MAQUETTE DE RÉFÉRENCE (validée) du hero du portfolio de Léon Manko.
+  Ouvre ce fichier dans un navigateur connecté à internet (les polices viennent de Google Fonts).
+  Le globe est ici en SVG animé par JavaScript : sur le vrai site, il sera refait en three.js (voir docs/DESIGN.md, section 7).
+  Décisions postérieures à la maquette : bouton plein en #2E66F5 (contraste), pas de ligne de coordonnées GPS.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400&amp;family=Space+Grotesk:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#04060B}
+a{color:#F2F4F8}a:hover{color:#ffffff}
+a:focus-visible,button:focus-visible{outline:2px solid #3B7BFF;outline-offset:4px}
+.flow{stroke-dasharray:3 14;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-34}}
+.pulse{transform-origin:center;transform-box:fill-box;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.4);opacity:0}}
+.track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.outline{color:transparent;-webkit-text-stroke:1.5px #34405A}
+.btn{transition:transform .25s,background-color .25s,border-color .25s}.btn:hover{transform:translateY(-2px)}
+.ghost:hover{border-color:#3B7BFF}
+@media (prefers-reduced-motion:reduce){.flow,.pulse,.track{animation:none}}
+</style>
+</head>
+<body>
+<div style="width:100%;min-height:1040px;background:#04060B;color:#F2F4F8;font-family:'Space Grotesk',system-ui,sans-serif;overflow:hidden;position:relative">
+
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:900px;z-index:0"><g id="topo"></g></svg>
+<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.06;z-index:30"><filter id="grainv1"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainv1)"></rect></svg>
+
+<section style="position:relative;z-index:1;max-width:1440px;margin:0 auto;height:900px;box-sizing:border-box;padding:28px 56px 40px;display:flex;flex-direction:column">
+
+<header style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;z-index:5">
+<a href="#" style="text-decoration:none;display:flex;align-items:center;gap:12px">
+<span style="width:44px;height:44px;border:1px solid #232B3D;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:15px;color:#F2F4F8;background:#04060B">LM</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#A3ACBF">leon.manko</span>
+</a>
+<nav style="display:flex;gap:32px;font-family:'JetBrains Mono',monospace;font-size:13px;flex-wrap:wrap">
+<a href="#" style="text-decoration:none;color:#A3ACBF"><span style="color:#3B7BFF">01</span> À propos</a>
+<a href="#" style="text-decoration:none;color:#A3ACBF"><span style="color:#3B7BFF">02</span> Expérience</a>
+<a href="#" style="text-decoration:none;color:#A3ACBF"><span style="color:#3B7BFF">03</span> Projets</a>
+<a href="#" style="text-decoration:none;color:#A3ACBF"><span style="color:#3B7BFF">04</span> Stack</a>
+</nav>
+<div style="display:flex;align-items:center;gap:12px">
+<div style="display:flex;border:1px solid #232B3D;border-radius:999px;padding:4px;font-family:'JetBrains Mono',monospace;font-size:12px;background:#04060B">
+<button style="border:0;border-radius:999px;padding:8px 12px;background:#F2F4F8;color:#04060B;font:inherit;cursor:pointer">FR</button>
+<button style="border:0;border-radius:999px;padding:8px 12px;background:transparent;color:#A3ACBF;font:inherit;cursor:pointer">EN</button>
+</div>
+<a href="#" class="btn" style="text-decoration:none;background:#2E66F5;color:#ffffff;border-radius:999px;padding:13px 22px;font-size:14px;font-weight:500">Parlons-en</a>
+</div>
+</header>
+
+
+<div style="position:relative;flex:1;margin-top:44px;min-height:420px">
+<svg viewBox="0 0 600 600" aria-hidden="true" style="position:absolute;right:-70px;top:-96px;width:670px;height:670px;z-index:2">
+<circle cx="300" cy="300" r="240" fill="#04060B" opacity="0.62"></circle>
+<circle cx="300" cy="300" r="247" fill="none" stroke="#3B7BFF" stroke-opacity="0.38"></circle>
+<circle cx="300" cy="300" r="258" fill="none" stroke="#3B7BFF" stroke-opacity="0.16"></circle>
+<circle cx="300" cy="300" r="272" fill="none" stroke="#3B7BFF" stroke-opacity="0.07"></circle>
+<ellipse cx="300" cy="300" rx="330" ry="74" transform="rotate(-20 300 300)" fill="none" stroke="#F2F4F8" stroke-opacity="0.14"></ellipse>
+<g id="globe-dynamic"></g>
+</svg>
+
+<h1 style="margin:0;position:relative;font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(64px,14.6vw,212px);line-height:.9;letter-spacing:-0.045em;text-transform:uppercase">
+<span style="display:block;position:relative;z-index:3">Léon</span>
+<span style="display:block;position:relative;z-index:1">Manko</span>
+</h1>
+
+<div style="position:relative;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:28px">
+<p style="margin:0;font-family:'Instrument Serif',serif;font-size:46px;line-height:1.04;max-width:640px;color:#F2F4F8">J'écris le <em style="color:#3B7BFF">code</em>.<br>Je câble le <em style="color:#3B7BFF">réseau</em>.</p>
+<div style="max-width:360px;background:#04060B;padding:14px 16px 14px 0;box-shadow:-16px 0 0 #04060B">
+<p style="margin:0 0 10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#3B7BFF;letter-spacing:.06em">IT · SOFTWARE, NETWORKS &amp; AI</p>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#A3ACBF">Développeur web et mobile, réseaux Cisco, systèmes Linux et IA. Fondateur de VEXYON, à Lubumbashi.</p>
+</div>
+</div>
+</div>
+
+<div style="position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:32px">
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="#" class="btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:#F2F4F8;color:#04060B;border-radius:999px;padding:16px 26px;font-size:15px;font-weight:500">Voir les projets
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#" class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center;border:1px solid #2A3348;color:#F2F4F8;border-radius:999px;padding:16px 26px;font-size:15px;background:#04060B">GitHub</a>
+<a href="#" class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center;border:1px solid #2A3348;color:#F2F4F8;border-radius:999px;padding:16px 26px;font-size:15px;background:#04060B">LinkedIn</a>
+</div>
+<div style="display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8590A6">
+<span style="width:1px;height:36px;background:#2A3348"></span>SCROLL
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<div style="border:1px solid #1C2335;border-radius:14px;padding:12px 16px;min-width:150px;background:#04060B">
+<p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8590A6">2026 — AUJOURD'HUI</p>
+<p style="margin:4px 0 0;font-size:15px;font-weight:500">CEO · VEXYON</p>
+</div>
+<div style="border:1px solid #1C2335;border-radius:14px;padding:12px 16px;min-width:150px;background:#04060B">
+<p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8590A6;display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;background:#E39462"></span>AOÛT 2022 · KOLWEZI</p>
+<p style="margin:4px 0 0;font-size:15px;font-weight:500">Stage IT · Rawbank</p>
+</div>
+</div>
+</div>
+</section>
+
+<div style="position:relative;z-index:1;border-top:1px solid #141B2A;border-bottom:1px solid #141B2A;padding:22px 0;overflow:hidden;background:#04060B" aria-hidden="true">
+<div class="track" style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:88px;line-height:1;text-transform:uppercase;gap:48px;white-space:nowrap">
+<span class="outline">Software</span><span style="color:#3B7BFF">/</span><span>Networks</span><span style="color:#3B7BFF">/</span><span class="outline">AI</span><span style="color:#3B7BFF">/</span><span>Security</span><span style="color:#3B7BFF">/</span>
+<span class="outline">Software</span><span style="color:#3B7BFF">/</span><span>Networks</span><span style="color:#3B7BFF">/</span><span class="outline">AI</span><span style="color:#3B7BFF">/</span><span>Security</span><span style="color:#3B7BFF">/</span>
+</div>
+</div>
+
+</div>
+<script>
+class Globe {
+  constructor() { this.props = {}; this.state = { t: 0 }; }
+  componentDidMount() {
+    this.t0 = Date.now();
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      this.timer = setInterval(() => this.setState({ t: (Date.now() - this.t0) / 1000 }), 60);
+    }
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  inPoly(lon, lat, poly) {
+    var inside = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  build() {
+    var lands = [
+      [[-17,21],[-16,28],[-10,30],[-6,36],[10,37],[11,33],[20,32],[25,32],[32,31],[34,28],[37,22],[39,15],[43,12],[51,12],[48,5],[42,-2],[40,-10],[40,-15],[35,-24],[33,-27],[31,-30],[27,-34],[20,-35],[18,-32],[15,-27],[12,-18],[13,-12],[12,-5],[9,-1],[9,4],[5,6],[-2,5],[-8,4],[-13,8],[-17,14]],
+      [[44,-25],[47,-25],[50,-15],[49,-12],[44,-16]],
+      [[-10,36],[-9,43],[-2,44],[-5,48],[0,49],[5,53],[8,57],[5,61],[10,64],[16,69],[25,71],[30,70],[40,66],[45,60],[50,50],[40,45],[30,46],[28,41],[23,37],[18,40],[12,44],[8,44],[3,43],[-1,37]],
+      [[34,28],[35,32],[36,36],[42,37],[48,30],[56,26],[59,22],[52,16],[45,13],[43,13],[39,20]],
+      [[48,30],[45,40],[50,45],[60,50],[80,55],[100,55],[120,50],[135,45],[122,30],[110,20],[100,10],[95,15],[90,22],[80,15],[77,8],[72,20],[67,25],[60,25],[56,26]],
+      [[-80,10],[-75,11],[-62,10],[-50,0],[-35,-6],[-39,-15],[-48,-26],[-58,-38],[-65,-55],[-72,-50],[-73,-40],[-71,-20],[-81,-5]],
+      [[114,-22],[122,-18],[131,-12],[137,-12],[142,-11],[146,-19],[153,-28],[150,-37],[141,-38],[131,-31],[115,-34]]
+    ];
+    var pts = [];
+    for (var lat = -84; lat <= 84; lat += 3) {
+      var n = Math.max(1, Math.round(120 * Math.cos(lat * Math.PI / 180)));
+      for (var i = 0; i < n; i++) {
+        var lon = -180 + i * 360 / n + (((lat + 84) / 3) % 2 === 0 ? 0 : 180 / n);
+        var land = false;
+        for (var k = 0; k < lands.length; k++) { if (this.inPoly(lon, lat, lands[k])) { land = true; break; } }
+        var p = lat * Math.PI / 180;
+        pts.push({ lon: lon, sp: Math.sin(p), cp: Math.cos(p), land: land });
+      }
+    }
+    this._pts = pts;
+    var W = 1440, H = 900, s = 12;
+    var hills = [[260, 720, 260, 1], [1150, 230, 330, 0.95], [820, 660, 210, 0.55], [140, 140, 190, 0.5], [1330, 820, 230, 0.7], [600, 180, 160, 0.4]];
+    var f = function (x, y) {
+      var v = 0.06 * Math.sin(x / 95) * Math.cos(y / 72);
+      for (var h = 0; h < hills.length; h++) {
+        var dx = x - hills[h][0], dy = y - hills[h][1], sg = hills[h][2];
+        v += hills[h][3] * Math.exp(-(dx * dx + dy * dy) / (2 * sg * sg));
+      }
+      return v;
+    };
+    var cols = W / s + 1, rows = H / s + 1, grid = [];
+    for (var r = 0; r < rows; r++) { grid.push([]); for (var c = 0; c < cols; c++) grid[r].push(f(c * s, r * s)); }
+    var table = { 1: [['L', 'B']], 2: [['B', 'R']], 3: [['L', 'R']], 4: [['T', 'R']], 5: [['T', 'L'], ['B', 'R']], 6: [['T', 'B']], 7: [['T', 'L']], 8: [['T', 'L']], 9: [['T', 'B']], 10: [['T', 'R'], ['L', 'B']], 11: [['T', 'R']], 12: [['L', 'R']], 13: [['B', 'R']], 14: [['L', 'B']] };
+    var contours = [], idx = 0;
+    for (var L = 0.06; L < 1.3; L += 0.06) {
+      var d = '';
+      for (var r2 = 0; r2 < rows - 1; r2++) {
+        for (var c2 = 0; c2 < cols - 1; c2++) {
+          var a = grid[r2][c2], b = grid[r2][c2 + 1], cc = grid[r2 + 1][c2 + 1], dd = grid[r2 + 1][c2];
+          var code = (a > L ? 8 : 0) + (b > L ? 4 : 0) + (cc > L ? 2 : 0) + (dd > L ? 1 : 0);
+          var segs = table[code];
+          if (!segs) continue;
+          var x0 = c2 * s, y0 = r2 * s;
+          var P = {
+            T: [x0 + (L - a) / (b - a) * s, y0],
+            R: [x0 + s, y0 + (L - b) / (cc - b) * s],
+            B: [x0 + (L - dd) / (cc - dd) * s, y0 + s],
+            L: [x0, y0 + (L - a) / (dd - a) * s]
+          };
+          for (var q = 0; q < segs.length; q++) {
+            var p1 = P[segs[q][0]], p2 = P[segs[q][1]];
+            d += 'M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + 'L' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+          }
+        }
+      }
+      var major = idx % 4 === 0;
+      contours.push({ d: d, stroke: major ? '#1E2F55' : '#121C33', w: major ? 1.2 : 0.8 });
+      idx++;
+    }
+    this._contours = contours;
+  }
+  renderVals() {
+    if (!this._pts) this.build();
+    var accent = this.props.accent ?? '#3B7BFF';
+    var copper = this.props.copper ?? '#E39462';
+    var t = (this.state && this.state.t) || 0;
+    var R = 240, C = 300, rad = Math.PI / 180;
+    var lon0 = 24 + 16 * Math.sin(t * 0.18), lat0 = -9 * rad;
+    var sl0 = Math.sin(lat0), cl0 = Math.cos(lat0);
+    var proj = function (sp, cp, lon) {
+      var l = (lon - lon0) * rad;
+      return { x: cp * Math.sin(l), y: cl0 * sp - sl0 * cp * Math.cos(l), z: sl0 * sp + cl0 * cp * Math.cos(l) };
+    };
+    var projLL = function (lat, lon) { var p = lat * rad; return proj(Math.sin(p), Math.cos(p), lon); };
+    var dots = [];
+    for (var i = 0; i < this._pts.length; i++) {
+      var pt = this._pts[i], q = proj(pt.sp, pt.cp, pt.lon);
+      if (q.z <= 0.02 || (!pt.land && i % 3)) continue;
+      dots.push({
+        x: (C + R * q.x).toFixed(1), y: (C - R * q.y).toFixed(1),
+        r: pt.land ? (0.8 + 1.2 * q.z).toFixed(2) : (0.6 + 0.6 * q.z).toFixed(2),
+        c: pt.land ? '#D6E4FF' : accent,
+        o: pt.land ? (0.2 + 0.75 * q.z).toFixed(2) : (0.12 + 0.3 * q.z).toFixed(2)
+      });
+    }
+    var lbs = [-11.66, 27.48];
+    var dests = [[-4.32, 15.31], [-26.2, 28.05], [-1.29, 36.82], [48.86, 2.35], [25.2, 55.27], [-10.71, 25.47]];
+    var arcs = [], ends = [];
+    for (var k = 0; k < dests.length - 1; k++) {
+      var dst = dests[k], d = '', pen = false;
+      var dist = Math.hypot(dst[0] - lbs[0], dst[1] - lbs[1]);
+      for (var st = 0; st <= 32; st++) {
+        var s = st / 32;
+        var la = lbs[0] + (dst[0] - lbs[0]) * s, lo = lbs[1] + (dst[1] - lbs[1]) * s;
+        var h = 1 + 0.2 * Math.sin(Math.PI * s) * Math.min(1, dist / 35);
+        var pp = projLL(la, lo);
+        if (pp.z > -0.1) { d += (pen ? 'L' : 'M') + (C + R * h * pp.x).toFixed(1) + ' ' + (C - R * h * pp.y).toFixed(1); pen = true; } else { pen = false; }
+      }
+      if (d) arcs.push({ d: d, delay: (-k * 0.5) + 's' });
+      var e = projLL(dst[0], dst[1]);
+      if (e.z > 0) ends.push({ x: (C + R * e.x).toFixed(1), y: (C - R * e.y).toFixed(1) });
+    }
+    var lb = projLL(lbs[0], lbs[1]), kz = projLL(-10.71, 25.47);
+    var a = t * 0.35, ox = 330 * Math.cos(a), oy = 74 * Math.sin(a), rot = -20 * rad;
+    return {
+      accent: accent, copper: copper, topo: this.props.topo ?? true,
+      dots: dots, arcs: arcs, ends: ends, contours: this._contours,
+      lbx: (C + R * lb.x).toFixed(1), lby: (C - R * lb.y).toFixed(1),
+      lbtx: (C + R * lb.x + 58).toFixed(1), lbty: (C - R * lb.y + 30).toFixed(1),
+      lblx: (C + R * lb.x + 52).toFixed(1), lbly: (C - R * lb.y + 26).toFixed(1),
+      kzx: (C + R * kz.x).toFixed(1), kzy: (C - R * kz.y).toFixed(1),
+      satx: (C + ox * Math.cos(rot) - oy * Math.sin(rot)).toFixed(1),
+      saty: (C + ox * Math.sin(rot) + oy * Math.cos(rot)).toFixed(1),
+      satOp: Math.sin(a) > 0 ? 1 : 0.25
+    };
+  }
+}
+
+
+var g = new Globe();
+var topoEl = document.getElementById('topo');
+var dyn = document.getElementById('globe-dynamic');
+var v0 = g.renderVals();
+topoEl.innerHTML = v0.contours.map(function (k) { return '<path d="' + k.d + '" stroke="' + k.stroke + '" stroke-width="' + k.w + '" fill="none"></path>'; }).join('');
+function draw(v) {
+  var h = '';
+  h += '<g>' + v.dots.map(function (d) { return '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + d.r + '" fill="' + d.c + '" opacity="' + d.o + '"></circle>'; }).join('') + '</g>';
+  h += '<g fill="none" stroke="' + v.accent + '">' + v.arcs.map(function (a) { return '<path d="' + a.d + '" stroke-opacity="0.3" stroke-width="1"></path><path class="flow" d="' + a.d + '" stroke-width="1.8"></path>'; }).join('') + '</g>';
+  h += '<g fill="#F2F4F8">' + v.ends.map(function (e) { return '<circle cx="' + e.x + '" cy="' + e.y + '" r="2.6"></circle>'; }).join('') + '</g>';
+  h += '<circle cx="' + v.kzx + '" cy="' + v.kzy + '" r="2.6" fill="' + v.copper + '"></circle>';
+  h += '<circle class="pulse" cx="' + v.lbx + '" cy="' + v.lby + '" r="5" fill="' + v.copper + '"></circle><circle cx="' + v.lbx + '" cy="' + v.lby + '" r="5" fill="' + v.copper + '"></circle>';
+  h += '<line x1="' + v.lbx + '" y1="' + v.lby + '" x2="' + v.lblx + '" y2="' + v.lbly + '" stroke="' + v.copper + '" stroke-opacity="0.7"></line>';
+  h += '<text x="' + v.lbtx + '" y="' + v.lbty + '" fill="' + v.copper + '" font-family="JetBrains Mono, monospace" font-size="12" stroke="#04060B" stroke-width="4" paint-order="stroke">LUBUMBASHI</text>';
+  h += '<rect x="' + v.satx + '" y="' + v.saty + '" width="6" height="6" fill="' + v.accent + '" opacity="' + v.satOp + '"></rect>';
+  dyn.innerHTML = h;
+}
+draw(v0);
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce) {
+  var t0 = performance.now();
+  (function loop() { g.state.t = (performance.now() - t0) / 1000; draw(g.renderVals()); requestAnimationFrame(loop); })();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+{
+  "a11y": {
+    "skipLink": "Skip to content",
+    "newTab": "(opens in a new tab)",
+    "redirect": "Open the site"
+  },
+  "meta": {
+    "title": "Léon Manko Mwamba — IT · Software, Networks & AI",
+    "description": "Léon Manko Mwamba, web and mobile developer, Cisco networks, Linux systems and AI. Founder and CEO of VEXYON, based in Lubumbashi, DR Congo.",
+    "locale": "en_US"
+  },
+  "nav": {
+    "logoText": "leon.manko",
+    "items": [
+      { "id": "about", "num": "01", "label": "About" },
+      { "id": "experience", "num": "02", "label": "Experience" },
+      { "id": "projects", "num": "03", "label": "Projects" },
+      { "id": "stack", "num": "04", "label": "Stack" }
+    ],
+    "cta": "Let's talk",
+    "langSwitch": { "fr": "FR", "en": "EN", "ariaLabel": "Change language" },
+    "menu": { "open": "Menu", "close": "Close", "openLabel": "Open the menu", "closeLabel": "Close the menu" },
+    "ariaLabel": "Main navigation"
+  },
+  "hero": {
+    "firstName": "Léon",
+    "lastName": "Manko",
+    "fullName": "Léon Manko Mwamba",
+    "slogan": {
+      "line1": { "before": "I write the ", "accent": "code", "after": "." },
+      "line2": { "before": "I wire the ", "accent": "network", "after": "." }
+    },
+    "role": "IT · SOFTWARE, NETWORKS & AI",
+    "description": "Web and mobile developer, Cisco networks, Linux systems and AI. Founder of VEXYON, based in Lubumbashi.",
+    "buttons": {
+      "projects": "See my work",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "scroll": "SCROLL",
+    "cards": [
+      { "date": "2026 — PRESENT", "title": "CEO · VEXYON", "place": null },
+      { "date": "AUGUST 2022 · KOLWEZI", "title": "IT Intern · Rawbank", "place": "Kolwezi" }
+    ],
+    "globeLabel": "LUBUMBASHI"
+  },
+  "marquee": ["Software", "Networks", "AI", "Security"],
+  "about": {
+    "kicker": "01 — About",
+    "title": "Both sides of IT.",
+    "paragraphs": [
+      "I'm Léon Manko Mwamba, a Computer Network Engineering student at Université Nouveaux Horizons in Lubumbashi.",
+      "I work on both sides of IT. I build web and mobile applications with React, Next.js, Node.js, PHP and Django, then I set up what they run on: Cisco networks, Linux and Windows servers, Docker containers. Network and system security is part of how I work.",
+      "In 2026, I founded VEXYON, a digital services company that I run. Before that, I did my internship in the IT department of Rawbank in Kolwezi."
+    ],
+    "facts": [
+      { "label": "Based in", "value": "Lubumbashi, DR Congo" },
+      { "label": "Education", "value": "Network Engineering · UNH" },
+      { "label": "Company", "value": "Founder & CEO, VEXYON" },
+      { "label": "Site languages", "value": "Français · English" }
+    ]
+  },
+  "experience": {
+    "kicker": "02 — Experience",
+    "title": "Experience",
+    "items": [
+      {
+        "org": "VEXYON",
+        "tagline": "Building Digital Futures",
+        "role": "Founder & CEO",
+        "period": "2026 — present",
+        "place": "Lubumbashi",
+        "description": "I founded and run VEXYON, a digital services and software development company, leading the team and its projects."
+      },
+      {
+        "org": "Rawbank",
+        "tagline": null,
+        "role": "IT Intern",
+        "period": "August 2022",
+        "place": "Kolwezi",
+        "description": "Internship in the IT department: maintenance of IT equipment and support for users and staff."
+      }
+    ]
+  },
+  "projects": {
+    "kicker": "03 — Projects",
+    "title": "Six projects, from the browser to the audio signal.",
+    "note": "Screenshots and demos coming soon.",
+    "statusLabels": { "inProgress": "In progress", "academic": "Academic project", "team": "Team project" },
+    "items": [
+      {
+        "id": "gestion-scolaire",
+        "num": "01",
+        "title": "School Management Software",
+        "status": "inProgress",
+        "description": "Management software for schools in the DR Congo, from nursery to secondary, with a cash desk that takes payments in both Congolese francs and US dollars. Launch planned in Lubumbashi.",
+        "facts": [
+          { "value": "3", "label": "school levels" },
+          { "value": "2", "label": "currencies at the cash desk (CDF / USD)" }
+        ],
+        "stack": ["Python", "Django", "SQLite"],
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "community-support",
+        "num": "02",
+        "title": "Community Support",
+        "status": null,
+        "description": "A community platform connecting customers with service providers from every trade, including the often overlooked ones (home electricians, mechanics…), chosen through customer recommendations.",
+        "facts": [],
+        "stack": ["PHP"],
+        "links": [{ "label": "Code", "href": "https://github.com/leonmanko/community-support" }],
+        "image": null
+      },
+      {
+        "id": "wi-lo-sportiq",
+        "num": "03",
+        "title": "Wi-Lo & SportIQ",
+        "status": null,
+        "description": "Two sports quiz games: Wi-Lo, free on web and mobile, and SportIQ, a quiz platform built for competition.",
+        "facts": [],
+        "stack": ["TypeScript", "Web", "Mobile"],
+        "links": [
+          { "label": "Wi-Lo", "href": "https://github.com/leonmanko/wi-lo" },
+          { "label": "SportIQ", "href": "https://github.com/leonmanko/SportIQ" }
+        ],
+        "image": null
+      },
+      {
+        "id": "modem-acoustique",
+        "num": "04",
+        "title": "Acoustic Modem",
+        "status": "team",
+        "description": "File transfer over sound between two computers: FSK modulation, HDLC-style frames, automatic repeat request and integrity checks. Telematics project, Université Nouveaux Horizons.",
+        "facts": [
+          { "value": "4,700 / 4,900 Hz", "label": "FSK frequencies" },
+          { "value": "300", "label": "baud" },
+          { "value": "SHA-256", "label": "integrity check" }
+        ],
+        "stack": ["Python", "Stop-and-wait ARQ", "48 kHz"],
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "gridworld",
+        "num": "05",
+        "title": "GridWorld — Dynamic Programming",
+        "status": "team",
+        "description": "An agent planning its moves on a grid with uncertain motion, solved with value iteration and policy iteration, with unit tests and a convergence comparison. Artificial intelligence project, Université Nouveaux Horizons.",
+        "facts": [
+          { "value": "80/10/10", "label": "slip model" },
+          { "value": "5", "label": "team members" }
+        ],
+        "stack": ["Python", "Value iteration", "Policy iteration"],
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "churn",
+        "num": "06",
+        "title": "Telecom Churn Prediction",
+        "status": "academic",
+        "description": "Command-line machine learning pipeline: preprocessing, anomaly detection and classification to predict which telecom customers are likely to leave.",
+        "facts": [],
+        "stack": ["Python", "Machine learning", "CLI"],
+        "links": [],
+        "image": null
+      }
+    ]
+  },
+  "stack": {
+    "kicker": "04 — Stack",
+    "title": "The stack, from code to infrastructure.",
+    "groups": [
+      { "name": "Frontend & mobile", "items": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Mobile development"] },
+      { "name": "Backend", "items": ["Node.js", "PHP", "Python", "Django", "Java"] },
+      { "name": "Data", "items": ["SQL", "SQLite", "Database design"] },
+      { "name": "Networking", "items": ["Cisco", "TCP/IP", "LAN / WAN", "Network administration"] },
+      { "name": "Systems & DevOps", "items": ["Linux", "Windows", "Docker", "Git", "GitHub"] },
+      { "name": "Security & AI", "items": ["Network security", "System security", "Machine learning"] }
+    ]
+  },
+  "contact": {
+    "kicker": "05 — Contact",
+    "title": "An internship, a contract or a project?",
+    "subtitle": "Write to me.",
+    "localTime": "It's {time} in Lubumbashi (UTC+2).",
+    "email": "mankoleon25@gmail.com",
+    "emailCta": "Write an email",
+    "whatsapp": { "label": "WhatsApp", "display": "+243 992 229 986", "href": "https://wa.me/243992229986" },
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/leonmanko" },
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/leon-manko-660636454" }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2026 Léon Manko Mwamba",
+    "place": "Lubumbashi, DR Congo",
+    "backToTop": "Back to top"
+  }
+}

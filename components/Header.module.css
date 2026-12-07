@@ -1,0 +1,202 @@
+/* En-tête fixe, hors du flux : changer d'état ne décale jamais la page.
+   top : transparent, posé sur la carte du hero ; hidden : glissé hors de l'écran ;
+   shown : compact, sur fond --bg. */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* au-dessus du grain (60) et de la barre mobile (50), pour que le menu les recouvre */
+  z-index: 80;
+  height: var(--header-h);
+  border-bottom: 1px solid transparent;
+  transition:
+    transform 300ms var(--ease),
+    height 300ms var(--ease),
+    background-color 300ms var(--ease),
+    border-color 300ms var(--ease);
+}
+.header[data-state="shown"],
+.header[data-state="hidden"] {
+  height: 76px;
+  background: var(--bg);
+  border-bottom-color: var(--line);
+}
+.header[data-state="hidden"] { transform: translateY(-101%); }
+
+.bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 4px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  border-radius: var(--radius-logo);
+}
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-logo);
+  background: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.logoText {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.nav ul {
+  display: flex;
+  gap: 32px;
+}
+.nav a,
+.panelNav a:not(:global(.btn)) {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 200ms var(--ease);
+}
+.nav a:hover { color: var(--text); }
+.num { color: var(--accent); }
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang {
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+}
+.langItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 200ms var(--ease);
+}
+.langItem:hover { color: var(--text); }
+.langItem[aria-current="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.cta { min-height: 46px; padding: 0 22px; font-size: 14px; }
+
+.toggle {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Menu plein écran (tablette et mobile) */
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow-y: auto;
+}
+.panel[hidden] { display: none; }
+.panelBar {
+  flex: none;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+}
+.panelBar .toggle { display: inline-flex; align-items: center; }
+.panelNav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding-block: 32px 40px;
+}
+.panelNav ul {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+.panelNav li { border-bottom: 1px solid var(--line); }
+.panelNav li a {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 20px 0;
+  font-family: var(--font-display) !important;
+  font-weight: 800;
+  font-size: clamp(32px, 9vw, 56px) !important;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--text) !important;
+}
+.panelNav li a .num {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.panelEnd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+
+@media (max-width: 1023px) {
+  .nav,
+  .cta { display: none; }
+  .toggle { display: inline-flex; align-items: center; }
+}
+
+@media (max-width: 767px) {
+  .logoText { display: none; }
+  .end { gap: 8px; }
+}
+@media (max-width: 359px) {
+  .bar .lang { display: none; }
+}

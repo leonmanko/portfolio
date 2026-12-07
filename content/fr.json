@@ -1,0 +1,202 @@
+{
+  "a11y": {
+    "skipLink": "Aller au contenu",
+    "newTab": "(nouvel onglet)",
+    "redirect": "Ouvrir le site"
+  },
+  "meta": {
+    "title": "Léon Manko Mwamba — IT · Software, Networks & AI",
+    "description": "Léon Manko Mwamba, développeur web et mobile, réseaux Cisco, systèmes Linux et IA. Fondateur et CEO de VEXYON, à Lubumbashi (RDC).",
+    "locale": "fr_FR"
+  },
+  "nav": {
+    "logoText": "leon.manko",
+    "items": [
+      { "id": "about", "num": "01", "label": "À propos" },
+      { "id": "experience", "num": "02", "label": "Expérience" },
+      { "id": "projects", "num": "03", "label": "Projets" },
+      { "id": "stack", "num": "04", "label": "Stack" }
+    ],
+    "cta": "Parlons-en",
+    "langSwitch": { "fr": "FR", "en": "EN", "ariaLabel": "Changer de langue" },
+    "menu": { "open": "Menu", "close": "Fermer", "openLabel": "Ouvrir le menu", "closeLabel": "Fermer le menu" },
+    "ariaLabel": "Navigation principale"
+  },
+  "hero": {
+    "firstName": "Léon",
+    "lastName": "Manko",
+    "fullName": "Léon Manko Mwamba",
+    "slogan": {
+      "line1": { "before": "J'écris le ", "accent": "code", "after": "." },
+      "line2": { "before": "Je câble le ", "accent": "réseau", "after": "." }
+    },
+    "role": "IT · SOFTWARE, NETWORKS & AI",
+    "description": "Développeur web et mobile, réseaux Cisco, systèmes Linux et IA. Fondateur de VEXYON, à Lubumbashi.",
+    "buttons": {
+      "projects": "Voir les projets",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "scroll": "SCROLL",
+    "cards": [
+      { "date": "2026 — AUJOURD'HUI", "title": "CEO · VEXYON", "place": null },
+      { "date": "AOÛT 2022 · KOLWEZI", "title": "Stage IT · Rawbank", "place": "Kolwezi" }
+    ],
+    "globeLabel": "LUBUMBASHI"
+  },
+  "marquee": ["Software", "Networks", "AI", "Security"],
+  "about": {
+    "kicker": "01 — À propos",
+    "title": "Les deux côtés de l'IT.",
+    "paragraphs": [
+      "Je suis Léon Manko Mwamba, étudiant en ingénierie des réseaux informatiques à l'Université Nouveaux Horizons, à Lubumbashi.",
+      "Je travaille des deux côtés de l'IT. Je développe des applications web et mobiles avec React, Next.js, Node.js, PHP et Django, puis je configure ce sur quoi elles tournent : réseaux Cisco, serveurs Linux et Windows, conteneurs Docker. La sécurité des réseaux et des systèmes fait partie de ma façon de travailler.",
+      "En 2026, j'ai fondé VEXYON, une structure de services numériques que je dirige. Avant cela, j'ai fait mon stage au département IT de Rawbank, à Kolwezi."
+    ],
+    "facts": [
+      { "label": "Basé à", "value": "Lubumbashi, RDC" },
+      { "label": "Formation", "value": "Ingénierie des réseaux · UNH" },
+      { "label": "Entreprise", "value": "Fondateur & CEO, VEXYON" },
+      { "label": "Langues du site", "value": "Français · English" }
+    ]
+  },
+  "experience": {
+    "kicker": "02 — Expérience",
+    "title": "Expérience",
+    "items": [
+      {
+        "org": "VEXYON",
+        "tagline": "Building Digital Futures",
+        "role": "Fondateur & CEO",
+        "period": "2026 — aujourd'hui",
+        "place": "Lubumbashi",
+        "description": "J'ai créé VEXYON, une structure de services numériques et de développement informatique, et je la dirige : je pilote l'équipe et les projets."
+      },
+      {
+        "org": "Rawbank",
+        "tagline": null,
+        "role": "Stagiaire IT",
+        "period": "Août 2022",
+        "place": "Kolwezi",
+        "description": "Stage au département IT : maintenance du parc informatique, support aux utilisateurs et aux employés."
+      }
+    ]
+  },
+  "projects": {
+    "kicker": "03 — Projets",
+    "title": "Six projets, du navigateur au signal audio.",
+    "note": "Captures et démonstrations à venir.",
+    "statusLabels": { "inProgress": "En cours", "academic": "Projet académique", "team": "Projet de groupe" },
+    "items": [
+      {
+        "id": "gestion-scolaire",
+        "num": "01",
+        "title": "Logiciel de gestion scolaire",
+        "status": "inProgress",
+        "description": "Logiciel de gestion pour les écoles de RDC, de la maternelle au secondaire, avec une caisse qui encaisse en francs congolais et en dollars. Lancement prévu à Lubumbashi.",
+        "facts": [
+          { "value": "3", "label": "cycles scolaires" },
+          { "value": "2", "label": "monnaies en caisse (FC / USD)" }
+        ],
+        "stack": ["Python", "Django", "SQLite"],
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "community-support",
+        "num": "02",
+        "title": "Community Support",
+        "status": null,
+        "description": "Plateforme d'aide communautaire qui met en relation les clients avec des prestataires de tous les métiers, même les moins visibles (électricien à domicile, mécanicien…), choisis grâce aux recommandations des clients.",
+        "facts": [],
+        "stack": ["PHP"],
+        "links": [{ "label": "Code", "href": "https://github.com/leonmanko/community-support" }],
+        "image": null
+      },
+      {
+        "id": "wi-lo-sportiq",
+        "num": "03",
+        "title": "Wi-Lo & SportIQ",
+        "status": null,
+        "description": "Deux jeux de quiz sportif : Wi-Lo, gratuit sur le web et le mobile, et SportIQ, une plateforme de quiz pensée pour la compétition.",
+        "facts": [],
+        "stack": ["TypeScript", "Web", "Mobile"],
+        "links": [
+          { "label": "Wi-Lo", "href": "https://github.com/leonmanko/wi-lo" },
+          { "label": "SportIQ", "href": "https://github.com/leonmanko/SportIQ" }
+        ],
+        "image": null
+      },
+      {
+        "id": "modem-acoustique",
+        "num": "04",
+        "title": "Modem acoustique",
+        "status": "team",
+        "description": "Transfert de fichiers par le son entre deux ordinateurs : modulation FSK, trames de type HDLC, retransmission automatique et vérification d'intégrité. Projet de télématique, Université Nouveaux Horizons.",
+        "facts": [
+          { "value": "4 700 / 4 900 Hz", "label": "fréquences FSK" },
+          { "value": "300", "label": "bauds" },
+          { "value": "SHA-256", "label": "contrôle d'intégrité" }
+        ],
+        "stack": ["Python", "ARQ stop-and-wait", "48 kHz"],
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "gridworld",
+        "num": "05",
+        "title": "GridWorld — programmation dynamique",
+        "status": "team",
+        "description": "Agent qui planifie ses déplacements sur une grille aux mouvements incertains, résolu par value iteration et policy iteration, avec tests unitaires et comparaison de convergence. Projet d'intelligence artificielle, Université Nouveaux Horizons.",
+        "facts": [
+          { "value": "80/10/10", "label": "modèle de glissement" },
+          { "value": "5", "label": "membres dans l'équipe" }
+        ],
+        "stack": ["Python", "Value iteration", "Policy iteration"],
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "churn",
+        "num": "06",
+        "title": "Prédiction de churn télécom",
+        "status": "academic",
+        "description": "Pipeline de machine learning en ligne de commande : prétraitement, détection d'anomalies et classification pour prédire les clients d'un opérateur télécom susceptibles de partir.",
+        "facts": [],
+        "stack": ["Python", "Machine learning", "CLI"],
+        "links": [],
+        "image": null
+      }
+    ]
+  },
+  "stack": {
+    "kicker": "04 — Stack",
+    "title": "La pile, du code jusqu'à l'infrastructure.",
+    "groups": [
+      { "name": "Frontend & mobile", "items": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Développement mobile"] },
+      { "name": "Backend", "items": ["Node.js", "PHP", "Python", "Django", "Java"] },
+      { "name": "Données", "items": ["SQL", "SQLite", "Conception de bases de données"] },
+      { "name": "Réseaux", "items": ["Cisco", "TCP/IP", "LAN / WAN", "Administration réseau"] },
+      { "name": "Systèmes & DevOps", "items": ["Linux", "Windows", "Docker", "Git", "GitHub"] },
+      { "name": "Sécurité & IA", "items": ["Sécurité réseau", "Sécurité système", "Machine learning"] }
+    ]
+  },
+  "contact": {
+    "kicker": "05 — Contact",
+    "title": "Un stage, une mission ou un projet ?",
+    "subtitle": "Écrivez-moi.",
+    "localTime": "Il est {time} à Lubumbashi (UTC+2).",
+    "email": "mankoleon25@gmail.com",
+    "emailCta": "Écrire un e-mail",
+    "whatsapp": { "label": "WhatsApp", "display": "+243 992 229 986", "href": "https://wa.me/243992229986" },
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/leonmanko" },
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/leon-manko-660636454" }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2026 Léon Manko Mwamba",
+    "place": "Lubumbashi, RDC",
+    "backToTop": "Haut de page"
+  }
+}

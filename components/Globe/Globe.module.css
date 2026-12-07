@@ -1,0 +1,56 @@
+/* Globe : à droite, ~670 px, déborde un peu à droite et vers le haut (maquette : right -70, top -96). */
+.globe {
+  position: absolute;
+  z-index: 2;
+  right: calc(min(46.5vw, 670px) * -0.105);
+  top: calc(min(46.5vw, 670px) * -0.143);
+  width: min(46.5vw, 670px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+.globe[data-mode="webgl"],
+.globe[data-mode="static"] { opacity: 1; }
+
+.globe canvas,
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  /* le point d'ancrage est la ligne de base du texte, comme dans la maquette SVG */
+  transform: translateY(-82%);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--copper);
+  white-space: nowrap;
+  padding: 1px 3px;
+  background: var(--bg);
+  visibility: hidden;
+}
+.globe[data-mode="webgl"] .label,
+.globe[data-mode="static"] .label { visibility: visible; }
+
+/* Mobile (DESIGN.md § 10) : ~110vw, décalé à droite, derrière le nom. */
+@media (max-width: 767px) {
+  .globe {
+    z-index: 0;
+    width: 110vw;
+    right: -30vw;
+    top: -18vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe { transition: none; }
+}

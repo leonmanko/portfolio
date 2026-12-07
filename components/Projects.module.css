@@ -1,0 +1,42 @@
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 48px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1000px;
+}
+.note {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.cell { min-width: 0; }
+.span4 { grid-column: span 4; }
+.span6 { grid-column: span 6; }
+.span12 { grid-column: 1 / -1; }
+
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .span4,
+  .span6,
+  .span12 { grid-column: span 1; }
+  /* nombre impair : la dernière carte prend toute la largeur */
+  .cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .head { margin-bottom: 40px; }
+}
+@media (max-width: 767px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}

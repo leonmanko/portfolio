@@ -1,0 +1,37 @@
+.marquee {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 22px 0;
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+}
+.track {
+  display: flex;
+  width: max-content;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 88px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform;
+}
+.group {
+  display: flex;
+  gap: 48px;
+  padding-right: 48px;
+}
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--outline);
+}
+.slash { color: var(--accent); }
+
+@media (max-width: 767px) {
+  .marquee { padding: 16px 0; }
+  .track { font-size: 48px; }
+  .group { gap: 28px; padding-right: 28px; }
+  .outline { -webkit-text-stroke-width: 1.2px; }
+}

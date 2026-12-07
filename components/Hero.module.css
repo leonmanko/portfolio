@@ -1,0 +1,198 @@
+/* Hero (DESIGN.md § 6.1 et design/hero-reference.html) */
+.hero {
+  position: relative;
+  /* l'en-tête est fixe : le hero lui réserve sa place et tient dans un écran, 900 px au plus */
+  padding-top: var(--header-h);
+  min-height: min(900px, 100svh);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: inherit;
+  padding-top: 24px;
+  padding-bottom: 40px;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+}
+
+/* Nom géant : LÉON passe devant le globe, MANKO derrière. */
+.name {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(64px, 14.6vw, 212px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+@media (min-width: 1440px) {
+  .name { font-size: 212px; }
+}
+.line {
+  display: block;
+  position: relative;
+  white-space: nowrap;
+}
+.first { z-index: 3; }
+.last { z-index: 1; }
+.letter { display: inline-block; }
+
+.lower {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.slogan {
+  max-width: 640px;
+  font-family: var(--font-serif);
+  font-size: 46px;
+  line-height: 1.04;
+  color: var(--text);
+}
+.sloganLine { display: block; }
+.slogan em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* Fond --bg pour rester lisible au-dessus des points du globe. */
+.role {
+  max-width: 376px;
+  padding: 14px 16px 14px 16px;
+  margin-left: -16px;
+  background: var(--bg);
+}
+.roleTitle {
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.description {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.bottom {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.buttons :global(.btn) { min-height: 54px; }
+
+.scroll {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+.scrollLine {
+  width: 1px;
+  height: 36px;
+  background: var(--line-strong);
+}
+
+.cards {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.card {
+  min-width: 168px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+.cardDate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+.cardTitle {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Tablette : le bas du hero passe sur deux lignes, l'indicateur SCROLL disparaît. */
+@media (max-width: 1199px) {
+  .scroll { display: none; }
+}
+/* Tablette portrait : l'écran est plus haut que le contenu, le hero garde sa hauteur naturelle
+   (sinon un grand vide s'ouvre entre la description et les boutons). */
+@media (max-width: 1023px) {
+  .hero { min-height: 0; }
+  .stage { flex: none; min-height: 0; }
+  .bottom { margin-top: 56px; }
+}
+
+/* Mobile (DESIGN.md § 10) */
+@media (max-width: 767px) {
+  .hero { min-height: 0; }
+  .inner { padding-top: 32px; padding-bottom: 48px; }
+  .stage { min-height: 0; }
+  .name { font-size: clamp(64px, 19vw, 120px); }
+  .first,
+  .last { z-index: 1; }
+  .lower {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .slogan { font-size: 32px; }
+  .role {
+    max-width: none;
+    padding: 0;
+    margin-left: 0;
+    background: transparent;
+  }
+  .description { font-size: 17px; }
+  .bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .buttons { flex-direction: column; }
+  .buttons :global(.btn) { width: 100%; }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .card { min-width: 0; padding: 12px 14px; }
+}

@@ -1,0 +1,76 @@
+.title {
+  margin-top: 24px;
+  max-width: 1240px;
+  text-wrap: balance;
+}
+.titleMain {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 6vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.subtitle {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(40px, 5.4vw, 80px);
+  line-height: 1;
+  color: var(--text);
+}
+
+.body {
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.email {
+  align-self: flex-start;
+  max-width: 100%;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(26px, 6.2vw, 96px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+  transition: text-decoration-color 250ms var(--ease);
+}
+.email:hover { text-decoration-color: var(--accent); }
+
+.time {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
+}
+.time time { color: var(--text); }
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.buttons :global(.btn) { min-height: 54px; }
+.phone {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  .body { margin-top: 40px; padding-top: 28px; }
+  .buttons { flex-direction: column; }
+  .buttons :global(.btn) { width: 100%; }
+}
