@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [{ "source": "/", "destination": "/fr", "permanent": false }],
+  "rewrites": [
+    { "source": "/google47b08c553c9e47d7.html", "destination": "/google47b08c553c9e47d7" }
+  ],
   "headers": [
     {
       "source": "/:locale(fr|en)/opengraph-image",
