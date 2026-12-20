@@ -1,21 +1,19 @@
-import { Instrument_Serif, JetBrains_Mono, Space_Grotesk, Unbounded } from "next/font/google";
+import localFont from "next/font/local";
 
-// Uniquement les graisses de DESIGN.md § 3, auto-hébergées au build.
-export const unbounded = Unbounded({ subsets: ["latin"], weight: "800", display: "swap", variable: "--font-unbounded" });
-export const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+// Polices libres (SIL OFL, licences dans app/fonts/), hébergées avec le site : le build n'a pas besoin du réseau.
+export const antonio = localFont({
+  src: "../app/fonts/antonio-700.woff2",
+  weight: "700",
   display: "swap",
-  variable: "--font-instrument",
+  variable: "--font-antonio",
+  adjustFontFallback: "Arial",
 });
-export const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--font-grotesk" });
-export const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: "400",
+export const sofia = localFont({
+  src: "../app/fonts/sofia-sans-var.woff2",
+  weight: "400 700",
   display: "swap",
-  variable: "--font-jetbrains",
-  preload: false,
+  variable: "--font-sofia",
+  adjustFontFallback: "Arial",
 });
 
-export const fontVariables = [unbounded.variable, instrument.variable, grotesk.variable, jetbrains.variable].join(" ");
+export const fontVariables = [antonio.variable, sofia.variable].join(" ");

@@ -1,0 +1,71 @@
+:root {
+  /* Espacements */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+
+  /* Tailles de texte */
+  --text-sm: 1rem; --text-md: 1.125rem; --text-lead: clamp(1.25rem, 0.6vw + 1.05rem, 1.625rem);
+  --text-title: clamp(1.375rem, 0.5vw + 1.2rem, 1.75rem);
+  --text-name: min(36vw, 17rem);
+  --text-slogan: clamp(2.5rem, 10.4vw, 3.5rem);
+  --text-section: clamp(2.75rem, 12vw, 4rem);
+  --text-rail: var(--text-section);
+  --text-item: clamp(2.5rem, 11vw, 3.75rem);
+  --text-org: clamp(4rem, 22vw, 8rem);
+  --text-figure: clamp(2.5rem, 11vw, 4rem);
+  --text-statement: clamp(3rem, 14vw, 5.5rem);
+  --text-channel: clamp(1.75rem, 8.4vw, 3.5rem);
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 700ms;
+
+  /* Couleurs : la gaine (fond), l'encre, et les huit fils de la norme T568B */
+  --color-paper: oklch(91% 0.008 235); --color-paper-2: oklch(87% 0.011 235);
+  --color-ink: oklch(21% 0.032 258); --color-ink-2: oklch(34% 0.03 258); --color-muted: oklch(43% 0.025 256);
+  --color-on-dark: oklch(96% 0.006 235); --color-on-dark-2: oklch(82% 0.014 240);
+  --color-rule: oklch(76% 0.014 240);
+  --color-wire-white: oklch(98.6% 0.004 235);
+  --color-wire-orange: oklch(71% 0.185 50); --color-wire-green: oklch(47% 0.12 155);
+  --color-wire-blue: oklch(46% 0.19 262); --color-wire-brown: oklch(40% 0.075 45);
+  --color-accent: var(--color-wire-blue); --color-accent-ink: var(--color-on-dark); --color-focus: oklch(46% 0.2 262);
+
+  /* Polices */
+  --font-display: var(--font-antonio), "Arial Narrow", Impact, sans-serif;
+  --font-body: var(--font-sofia), ui-sans-serif, system-ui, sans-serif;
+
+  /* Grille et câble */
+  --container: 1440px; --gutter: 20px; --header-h: 68px;
+  --wire: 44px; --wire-gap: 4px; --wire-thin: 18px;
+  --pitch: calc(var(--wire) + var(--wire-gap));
+  --stripe: 12px;
+  --bundle: calc(8 * var(--pitch)); --rail: 24%;
+  /* du bord du contenu jusqu'au bord de l'écran */
+  --bleed: calc(-1 * var(--gutter));
+  --radius-control: 4px; --radius-pill: 999px;
+  --z-base: 1; --z-raised: 10; --z-bar: 200; --z-nav: 300; --z-modal: 400; --z-toast: 500;
+}
+
+@media (min-width: 40rem) {
+  :root { --gutter: 32px; --text-name: 20.5vw; }
+}
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 56px; --header-h: 76px;
+    /* toujours des pixels entiers : sinon les raccords entre fils se décalent d'un pixel */
+    --wire: 26px; --stripe: 8px;
+    --text-name: min(20vw, 33svh, 18.4rem);
+    --text-slogan: clamp(2.75rem, 4.6vw, 4.125rem);
+    --text-section: clamp(2.75rem, 4.3vw, 3.875rem);
+    --text-rail: clamp(2.25rem, 3.7vw, 3.4rem);
+    --text-item: clamp(2.75rem, 4.2vw, 3.75rem);
+    --text-org: clamp(6rem, 10vw, 9rem);
+    --text-figure: clamp(2.5rem, 3.3vw, 3rem);
+    --text-statement: clamp(5rem, 8.6vw, 7.75rem);
+    --text-channel: clamp(2.5rem, 4.2vw, 3.75rem);
+  }
+}
+@media (min-width: 80rem) and (min-height: 48rem) { :root { --wire: 30px; --stripe: 9px; } }
+@media (min-width: 88rem) and (min-height: 53rem) { :root { --wire: 34px; --stripe: 10px; } }
+/* colonne de gauche arrondie au pixel, pour que les fils s'alignent d'une section à l'autre */
+@supports (width: round(1px, 1px)) { :root { --rail: round(24%, 1px); } }
+@media (min-width: 90rem) { :root { --bleed: calc((var(--container) - 100vw) / 2 - var(--gutter)); } }

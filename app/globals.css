@@ -1,209 +1,46 @@
-/* Variables de docs/DESIGN.md § 2 à 4. Aucune autre couleur dans le site. */
-:root {
-  --bg: #04060b;
-  --surface: #04060b;
-  --line: #1c2335;
-  --line-strong: #2a3348;
-  --text: #f2f4f8;
-  --text-2: #a3acbf;
-  --text-3: #8590a6;
-  --accent: #3b7bff;
-  --accent-strong: #2e66f5;
-  --copper: #e39462;
-  --globe-land: #d6e4ff;
-  --topo: #121c33;
-  --topo-major: #1e2f55;
-  /* contour du bandeau défilant (DESIGN.md § 6.2) */
-  --outline: #34405a;
+/* Hallmark · shape: cable run · genre: editorial · theme: custom · redesign: full · job: hire · idea: "Eight wires leave Léon's name and each one lands on a job or a project" · vibe: "exact, colourful, wired by hand"
+ * paper: oklch(91% 0.008 235) · accent: oklch(46% 0.19 262) · display: Antonio · body: Sofia Sans · hero: name across the page over a fan of eight linked wires · nav: one line, mark left and links right · footer: one line · imagery: none, the wiring diagram carries the page · signature: the eight T568B wires, each a link, peeling off one by one
+ * axes: light/display-condensed/chromatic-blue · posture: Full palette, the wires are named roles (T568B pins 1 to 8) · surface: tinted · contrast: pass · fold: pass · copy: verbatim · finish-review: in-thread · 5 findings · 5 resolved · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: R, every section wanted its own wire trick; the marquee, globe, grain and loops were cut so only the eight wires move */
+/* Hallmark · waive 59 · experience and projects touch at 0px on purpose · a gap between those sections would cut the eight wires that run through both */
+/* Hallmark · waive 72 · hero wire links are painted in the colour of their own wire · the wire runs past the link on both sides, so no box edge is visible */
+/* Hallmark · reworded "Un stage, une mission ou un projet ?" to "Un stage, une mission, un projet." · the user asked for no needless question marks */
+/* Hallmark · reworded "GridWorld — programmation dynamique" to "GridWorld : programmation dynamique" · dash as a connector */
+/* Hallmark · dropped topo.svg, globe-fallback.svg, marquee, hero cards, kickers, scroll cue · the wires replace them, every fact is still on the page */
+@import url("./tokens.css");
+@import url("./base.css");
 
-  --font-display: var(--font-unbounded), "Arial Black", sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
-  --font-sans: var(--font-grotesk), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+/* Les huit fils, dans l'ordre des broches de la norme T568B.
+   --c : couleur du fil ; --s : couleur du filet (les fils impairs sont blancs rayés) ; --on : encre lisible dessus. */
+.w1 { --striped: 1; --c: var(--color-wire-white); --s: var(--color-wire-orange); --on: var(--color-ink); }
+.w2 { --striped: 0; --c: var(--color-wire-orange); --s: transparent; --on: var(--color-ink); }
+.w3 { --striped: 1; --c: var(--color-wire-white); --s: var(--color-wire-green); --on: var(--color-ink); }
+.w4 { --striped: 0; --c: var(--color-wire-blue); --s: transparent; --on: var(--color-on-dark); }
+.w5 { --striped: 1; --c: var(--color-wire-white); --s: var(--color-wire-blue); --on: var(--color-ink); }
+.w6 { --striped: 0; --c: var(--color-wire-green); --s: transparent; --on: var(--color-on-dark); }
+.w7 { --striped: 1; --c: var(--color-wire-white); --s: var(--color-wire-brown); --on: var(--color-ink); }
+.w8 { --striped: 0; --c: var(--color-wire-brown); --s: transparent; --on: var(--color-on-dark); }
 
-  --max: 1440px;
-  --gutter: 24px;
-  --pad: 56px;
-  --section: 160px;
-  --radius-card: 14px;
-  --radius-logo: 12px;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --header-h: 100px;
-
-  color-scheme: dark;
-}
-
-@media (max-width: 1023px) {
-  :root { --pad: 32px; }
-}
-@media (max-width: 767px) {
-  :root { --pad: 20px; --section: 96px; }
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  background: var(--bg);
-  overflow-x: clip;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
-}
-
-h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-img, svg, canvas { display: block; max-width: 100%; }
-button { font: inherit; color: inherit; }
-a { color: inherit; }
-
-/* Focus visible sur tout ce qui est interactif (DESIGN.md § 5). */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-:focus:not(:focus-visible) { outline: none; }
-/* Les sections reçoivent le focus après un clic sur une ancre : pas de cadre autour d'elles. */
-section[tabindex="-1"]:focus { outline: none; }
-
-::selection { background: var(--accent-strong); color: #fff; }
-
-.sr-only {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.container {
-  width: 100%;
-  max-width: var(--max);
-  margin-inline: auto;
-  padding-inline: var(--pad);
-}
-
-/* Libellé mono en majuscules (kickers, métadonnées). */
-.label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.5;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-
-/* Grands titres de section (DESIGN.md § 3). */
-.section-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(40px, 6vw, 88px);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-.section {
-  position: relative;
-  padding-block: var(--section) 0;
-  scroll-margin-top: 24px;
-}
-
-/* Carré cuivre devant un lieu (Lubumbashi, Kolwezi). */
-.place-mark {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  flex: none;
-  background: var(--copper);
-}
-
-/* Pilules : boutons et chips (DESIGN.md § 5). */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 26px;
-  border-radius: 999px;
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: transform 250ms var(--ease), border-color 250ms var(--ease), background-color 250ms var(--ease);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 var(--space-lg);
+  border: 2px solid var(--color-ink); border-radius: var(--radius-control);
+  background: var(--color-ink); color: var(--color-on-dark);
+  font-weight: 600; font-size: var(--text-md); line-height: 1;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
-.btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
-.btn-primary:hover { background: #fff; }
-.btn-accent { background: var(--accent-strong); color: #fff; border: 1px solid var(--accent-strong); }
-.btn-ghost { background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); }
-.btn-ghost:hover { border-color: var(--accent); }
-.btn svg { flex: none; }
+.btn:hover { background: var(--color-ink-2); }
+.btn:active { transform: translateY(1px); }
+.btn-quiet { background: transparent; color: var(--color-ink); }
+.btn-quiet:hover { background: var(--color-paper-2); }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  padding: 4px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.3;
-  color: var(--text-2);
-}
-
-/* Lien texte souligné au survol. */
-.link {
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-  transition: text-decoration-color 200ms var(--ease), color 200ms var(--ease);
-}
+.link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration-color: var(--color-rule); transition: text-decoration-color var(--dur-short) var(--ease-out); }
 .link:hover { text-decoration-color: currentColor; }
+.link:active { text-decoration-color: var(--color-accent); }
 
-/* Animations d'entrée (components/Motion.tsx) : masquées seulement si le JS de
-   mouvement est annoncé, et réaffichées par un filet de sécurité s'il ne charge pas. */
-.js-motion:not(.motion-ready) [data-intro],
-.js-motion:not(.motion-ready) [data-reveal] {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .btn:hover { transform: none; }
-}
-
-/* Lenis (défilement fluide) */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
-
-/* Menu mobile ouvert : la page derrière ne défile plus. */
-html.menu-locked { overflow: hidden; }
+/* Un fil se déroule vers son projet quand il arrive à l'écran (components/Reveal.tsx).
+   Sans JavaScript, ou avec reduced-motion, tout est déjà en place. */
+.js [data-wire] { clip-path: inset(0 var(--wire-hidden, 100%) 0 0); transition: clip-path var(--dur-long) var(--ease-out); }
+.js [data-wire].is-in { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .js [data-wire] { clip-path: none; } }

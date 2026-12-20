@@ -1,24 +1,16 @@
 import type { Dictionary } from "@/lib/i18n";
+import LogoMark from "./LogoMark";
 import styles from "./Footer.module.css";
 
 export default function Footer({ footer }: { footer: Dictionary["footer"] }) {
   return (
-    <footer className={styles.footer}>
-      <div className={`container ${styles.row}`}>
-        <p>
-          {footer.copyright}
-          <span className={styles.sep} aria-hidden="true">
-            ·
-          </span>
-          <span className={styles.place}>
-            <span className="place-mark" aria-hidden="true" />
-            {footer.place}
-          </span>
-        </p>
-        <a href="#main" className="link">
-          {footer.backToTop} <span aria-hidden="true">↑</span>
-        </a>
-      </div>
+    <footer className={`container ${styles.row}`}>
+      <LogoMark className={styles.mark} />
+      <p>{footer.copyright}</p>
+      <p>{footer.place}</p>
+      <a href="#main" className="link">
+        {footer.backToTop}
+      </a>
     </footer>
   );
 }

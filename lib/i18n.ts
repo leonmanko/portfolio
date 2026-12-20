@@ -18,7 +18,6 @@ type Link = { label: string; href: string };
 
 export type Project = {
   id: string;
-  num: string;
   title: string;
   status: ProjectStatus | null;
   description: string;
@@ -37,8 +36,7 @@ export type Dictionary = {
   a11y: { skipLink: string; newTab: string; redirect: string };
   meta: { title: string; description: string; locale: string };
   nav: {
-    logoText: string;
-    items: { id: string; num: string; label: string }[];
+    items: { id: string; label: string }[];
     cta: string;
     langSwitch: { fr: string; en: string; ariaLabel: string };
     menu: { open: string; close: string; openLabel: string; closeLabel: string };
@@ -48,23 +46,17 @@ export type Dictionary = {
     firstName: string;
     lastName: string;
     fullName: string;
-    slogan: Record<"line1" | "line2", { before: string; accent: string; after: string }>;
+    slogan: { line1: string; line2: string };
     role: string;
     description: string;
     buttons: { projects: string; github: string; linkedin: string };
-    scroll: string;
-    cards: { date: string; title: string; place: string | null }[];
-    globeLabel: string;
   };
-  marquee: string[];
   about: {
-    kicker: string;
     title: string;
     paragraphs: string[];
     facts: { label: string; value: string }[];
   };
   experience: {
-    kicker: string;
     title: string;
     items: {
       org: string;
@@ -76,15 +68,13 @@ export type Dictionary = {
     }[];
   };
   projects: {
-    kicker: string;
     title: string;
     note: string;
     statusLabels: Record<ProjectStatus, string>;
     items: Project[];
   };
-  stack: { kicker: string; title: string; groups: { name: string; items: string[] }[] };
+  stack: { title: string; groups: { name: string; items: string[] }[] };
   contact: {
-    kicker: string;
     title: string;
     subtitle: string;
     localTime: string;

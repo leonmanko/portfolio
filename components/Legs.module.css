@@ -1,0 +1,7 @@
+/* -1px : les tronçons se recouvrent, sinon un trait clair apparaît aux raccords. */
+/* Ordinateur : fils verticaux, broche 1 à droite, broche 8 à gauche. */
+.legs { position: absolute; top: -1px; bottom: 0; left: 0; width: var(--bundle); pointer-events: none; }
+.leg { position: absolute; top: 0; bottom: 0; left: calc((7 - var(--i)) * var(--pitch)); width: var(--wire); background: var(--c); border-left: var(--stripe) solid var(--s); }
+
+/* Téléphone et tablette : la place manque, le faisceau passe à l'horizontale (voir About). */
+@media (max-width: 63.99rem) { .legs { display: none; } }

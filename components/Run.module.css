@@ -1,0 +1,29 @@
+/* Le parcours du câble : le titre de la section reste en vue à gauche, les fils descendent au milieu,
+   et chaque entrée capte le sien à droite. Partagé par Experience et Projects. */
+.run { display: grid; }
+.head { padding-top: var(--space-3xl); }
+.title { font-size: var(--text-rail); line-height: 1.1; }
+.note { max-width: 26ch; margin-top: var(--space-md); color: var(--color-muted); }
+
+.item { position: relative; padding-bottom: var(--space-lg); }
+.name { position: relative; padding-block: var(--space-2xl) calc(var(--wire-thin) + var(--space-md)); }
+.turn { position: absolute; inset: auto var(--bleed) 0 calc(-1 * var(--gutter)); height: var(--wire-thin); background: var(--c); border-bottom: 5px solid var(--s); }
+.body { padding-top: var(--space-lg); }
+
+@media (min-width: 64rem) {
+  .run { grid-template-columns: var(--rail) minmax(0, 1fr); }
+  .sticky { position: sticky; top: calc(var(--header-h) + var(--space-lg)); padding-right: var(--space-md); }
+  .item { padding: 0 0 var(--space-xl) calc(var(--bundle) + var(--space-2xl)); }
+  .name { padding-block: var(--space-3xl) calc(var(--wire) + var(--space-md)); }
+  /* le fil quitte le faisceau, tourne et file vers la droite sous le nom */
+  .turn {
+    --x: calc((7 - var(--i)) * var(--pitch));
+    --wire-hidden: calc(100% - var(--wire));
+    inset: -1px var(--bleed) 0 calc(var(--x) - var(--bundle) - var(--space-2xl)); height: auto; background: none;
+    border: solid var(--c); border-width: 0 0 var(--wire) var(--wire); border-bottom-left-radius: calc(var(--wire) + var(--space-sm));
+  }
+  .turn::before {
+    content: ""; position: absolute; inset: 0 0 calc(-1 * var(--wire)) calc(-1 * var(--wire));
+    border: solid var(--s); border-width: 0 0 var(--stripe) var(--stripe); border-bottom-left-radius: calc(var(--wire) + var(--space-sm));
+  }
+}

@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#04060B"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#2A3348" stroke-width="3"/>
-  <text x="32" y="41" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-weight="800" font-size="24" fill="#F2F4F8" letter-spacing="-1">LM</text>
-  <rect x="46" y="44" width="6" height="6" fill="#E39462"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="9"><style>.m{stroke:#0B1626}@media (prefers-color-scheme:dark){.m{stroke:#EEF2F4}}</style><path d="M8.5 4v37a14 14 0 0 0 14 14H60" stroke="#F57A1F"/><path d="M24.5 43V17.5a7.5 7.5 0 0 1 15 0V43M39.5 17.5a7.5 7.5 0 0 1 15 0V43" class="m"/></svg>

@@ -1,33 +1,28 @@
 import type { Dictionary } from "@/lib/i18n";
+import { wireClass } from "@/lib/wires";
 import styles from "./Stack.module.css";
 
-/** Stack (DESIGN.md § 6.6) : groupes en grille, technos en chips. Ni barres de niveau, ni logos. */
+/** Le répartiteur : un fil par groupe, du code jusqu'à l'infrastructure. */
 export default function Stack({ stack }: { stack: Dictionary["stack"] }) {
   return (
-    <section id="stack" className="section" tabIndex={-1} aria-labelledby="stack-title">
+    <section id="stack" className={styles.stack} tabIndex={-1} aria-labelledby="stack-title">
       <div className="container">
-        <div className={styles.head} data-reveal>
-          <p className="label">{stack.kicker}</p>
-          <h2 id="stack-title" className="section-title">
-            {stack.title}
-          </h2>
-        </div>
-        <div className={styles.grid}>
+        <h2 id="stack-title" className={styles.title}>
+          {stack.title}
+        </h2>
+        <ul className={styles.panel}>
           {stack.groups.map((g, i) => (
-            <div key={g.name} className={styles.group} data-reveal>
-              <h3 className={`label ${styles.name}`} id={`stack-${i}`}>
-                {g.name}
-              </h3>
-              <ul className={styles.items} aria-labelledby={`stack-${i}`}>
+            <li key={g.name} className={styles.group} style={{ "--k": i } as React.CSSProperties}>
+              <span className={`${styles.drop} ${wireClass(i)}`} aria-hidden="true" />
+              <h3 className={styles.name}>{g.name}</h3>
+              <ul className={styles.items}>
                 {g.items.map((item) => (
-                  <li key={item} className={`chip ${styles.chip}`}>
-                    {item}
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

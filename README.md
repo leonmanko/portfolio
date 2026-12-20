@@ -1,10 +1,12 @@
-# Portfolio — Léon Manko Mwamba
+# Portfolio de Léon Manko Mwamba
 
-Site personnel bilingue (français / anglais) de Léon Manko Mwamba, IT · Software, Networks & AI, à Lubumbashi (RDC).
+Site personnel bilingue (français / anglais) de Léon Manko Mwamba, IT, Software, Networks & AI, à Lubumbashi (RDC).
 
 « J'écris le code. Je câble le réseau. »
 
-Site 100 % statique : Next.js (export statique), TypeScript, three.js pour le globe, GSAP et Lenis pour les animations. Aucun backend, aucune base de données, hébergement gratuit sur Vercel.
+Site 100 % statique : Next.js (export statique), TypeScript et CSS Modules. Aucun backend, aucune base de données, hébergement gratuit sur Vercel.
+
+Le fil conducteur est un câble réseau : huit fils pour huit entrées, deux expériences et six projets. Voir `docs/DESIGN.md`.
 
 ## Commandes
 
@@ -15,15 +17,17 @@ Site 100 % statique : Next.js (export statique), TypeScript, three.js pour le gl
 | `npm run build` | Vérifie la parité FR/EN puis construit le site statique dans `out/`. |
 | `npm start` | Sert le dossier `out/` en local, pour tester la version construite. |
 | `npm run lint` | Vérifie le code. |
-| `npm run data` | Régénère `public/data/topo.svg`, `globe-dots.json` et `globe-fallback.svg`. |
 
 ## Où sont les choses
 
 - `content/fr.json`, `content/en.json` : **tout le texte du site**. Pour changer un texte, c'est ici, dans les deux langues. Les deux fichiers doivent garder exactement les mêmes clés : le build échoue sinon.
-- `docs/DESIGN.md` : la spécification visuelle (couleurs, polices, sections, globe, animations).
-- `CLAUDE.md` : les règles du projet (aucun contenu inventé, couleurs à rôle unique, accessibilité…).
-- `components/` : les sections du site. `components/Globe/` : le globe (three.js) et son repli statique.
-- `scripts/` : les scripts de génération des données et la vérification FR/EN.
+- `app/tokens.css` : couleurs, tailles, espacements et largeur des fils.
+- `components/` : les sections du site.
+- `lib/wires.ts` : l'ordre des huit fils et l'entrée à laquelle chacun mène.
+- `public/brand/` : le logo (symbole, horizontal, empilé, pour fond clair et fond sombre) et l'icône d'application.
+- `docs/DESIGN.md` : le système visuel expliqué.
+- `CLAUDE.md` : les règles du projet (aucun contenu inventé, accessibilité…).
+- `scripts/check-i18n.mjs` : la vérification FR/EN, lancée à chaque build.
 
 ## Ajouter ou modifier un projet
 
@@ -32,7 +36,6 @@ Chaque projet est un objet de `projects.items` dans **les deux** fichiers `conte
 ```json
 {
   "id": "mon-projet",
-  "num": "07",
   "title": "Titre du projet",
   "status": "inProgress",
   "description": "Ce que fait le projet, en une ou deux phrases.",
@@ -45,7 +48,7 @@ Chaque projet est un objet de `projects.items` dans **les deux** fichiers `conte
 
 - `status` : `"inProgress"`, `"academic"`, `"team"` ou `null`.
 - `facts`, `links` : peuvent être vides (`[]`).
-- La grille s'adapte au nombre de projets, sans trou.
+- L'ordre du fichier est l'ordre des fils. Le câble en a huit : au-delà de huit entrées (expériences comprises), il faut adapter `lib/wires.ts`.
 
 ### Ajouter une capture
 
@@ -57,7 +60,7 @@ Chaque projet est un objet de `projects.items` dans **les deux** fichiers `conte
 "image": { "src": "/projects/mon-projet.webp", "alt": "Ce que montre la capture" }
 ```
 
-La carte affiche l'image en haut, au format 16:10, sans autre modification.
+L'image s'affiche dans l'entrée du projet, sans autre modification.
 
 ## Mise en ligne
 
@@ -68,5 +71,4 @@ L'adresse publique utilisée dans le SEO (sitemap, Open Graph, données structur
 ## Licences
 
 - Code : © 2026 Léon Manko Mwamba.
-- Polices (Unbounded, Instrument Serif, Space Grotesk, JetBrains Mono) : SIL Open Font License, via Google Fonts.
-- Fond de carte du globe : Natural Earth (domaine public), via `world-atlas`.
+- Polices Antonio et Sofia Sans : SIL Open Font License. Fichiers et licences dans `app/fonts/`.

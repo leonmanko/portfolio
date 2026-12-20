@@ -3,17 +3,19 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { currentSectionId, getLenis } from "@/lib/motion";
+import { currentSectionId } from "@/lib/section";
+import { wireClass } from "@/lib/wires";
+import LogoMark from "./LogoMark";
 import styles from "./Header.module.css";
 
-type Props = { locale: Locale; nav: Dictionary["nav"] };
+type Props = { locale: Locale; nav: Dictionary["nav"]; name: string };
 
 const SECTION_IDS = ["about", "experience", "projects", "stack", "contact"];
 
-export default function Header({ locale, nav }: Props) {
+export default function Header({ locale, nav, name }: Props) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  // En haut de page : transparent. Ensuite : caché en descendant, affiché (avec fond) en remontant.
+  // En haut de page : sans trait. Ensuite : caché en descendant, affiché (avec fond) en remontant.
   const [bar, setBar] = useState<"top" | "hidden" | "shown">("top");
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -46,8 +48,6 @@ export default function Header({ locale, nav }: Props) {
     if (!open) return;
     const panel = panelRef.current;
     const toggle = toggleRef.current;
-    const lenis = getLenis();
-    lenis?.stop();
     document.documentElement.classList.add("menu-locked");
 
     const focusables = () =>
@@ -82,7 +82,6 @@ export default function Header({ locale, nav }: Props) {
       document.removeEventListener("keydown", onKey);
       mq.removeEventListener("change", onMq);
       document.documentElement.classList.remove("menu-locked");
-      lenis?.start();
       toggle?.focus({ preventScroll: true });
     };
   }, [open]);
@@ -114,10 +113,10 @@ export default function Header({ locale, nav }: Props) {
   );
 
   const links = (onClick?: () => void) =>
-    nav.items.map((item) => (
-      <li key={item.id}>
+    nav.items.map((item, i) => (
+      <li key={item.id} className={wireClass(i + 1)}>
         <a href={`#${item.id}`} onClick={onClick}>
-          <span className={styles.num}>{item.num}</span> {item.label}
+          {item.label}
         </a>
       </li>
     ));
@@ -125,32 +124,27 @@ export default function Header({ locale, nav }: Props) {
   return (
     <header
       className={styles.header}
-      data-intro="fade"
       // Un en-tête caché réapparaît dès qu'un de ses liens reçoit le focus au clavier.
       data-state={open ? "shown" : bar}
       onFocus={() => bar === "hidden" && setBar("shown")}
     >
       <div className={`container ${styles.bar}`}>
-        <a href={`/${locale}`} className={styles.logo}>
-          <span className={styles.mark} aria-hidden="true">
-            LM
-          </span>
-          <span className={styles.logoText}>{nav.logoText}</span>
+        <a href={`/${locale}`} className={styles.logo} aria-label={name}>
+          <LogoMark className={styles.mark} />
         </a>
 
-        <nav className={styles.nav} aria-label={nav.ariaLabel}>
-          <ul>{links()}</ul>
-        </nav>
-
         <div className={styles.end}>
+          <nav className={styles.nav} aria-label={nav.ariaLabel}>
+            <ul>{links()}</ul>
+          </nav>
           {langSwitch}
-          <a href="#contact" className={`btn btn-accent ${styles.cta}`}>
+          <a href="#contact" className={`btn btn-quiet ${styles.cta}`}>
             {nav.cta}
           </a>
           <button
             ref={toggleRef}
             type="button"
-            className={styles.toggle}
+            className={`btn btn-quiet ${styles.toggle}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? nav.menu.closeLabel : nav.menu.openLabel}
@@ -173,10 +167,9 @@ export default function Header({ locale, nav }: Props) {
       >
         <div className={`container ${styles.panelBar}`}>
           <span className={styles.logo} aria-hidden="true">
-            <span className={styles.mark}>LM</span>
-            <span className={styles.logoText}>{nav.logoText}</span>
+            <LogoMark className={styles.mark} />
           </span>
-          <button type="button" className={styles.toggle} aria-label={nav.menu.closeLabel} onClick={() => setOpen(false)}>
+          <button type="button" className={`btn btn-quiet ${styles.toggle}`} aria-label={nav.menu.closeLabel} onClick={() => setOpen(false)}>
             {nav.menu.close}
           </button>
         </div>
@@ -184,7 +177,7 @@ export default function Header({ locale, nav }: Props) {
           <ul>{links(() => setOpen(false))}</ul>
           <div className={styles.panelEnd}>
             {langSwitch}
-            <a href="#contact" className="btn btn-accent" onClick={() => setOpen(false)}>
+            <a href="#contact" className="btn" onClick={() => setOpen(false)}>
               {nav.cta}
             </a>
           </div>

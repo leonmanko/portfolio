@@ -34,20 +34,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternateLocale: locales.filter((l) => l !== locale).map((l) => getDictionary(l).meta.locale),
     },
     twitter: { card: "summary_large_image", title: meta.title, description: meta.description },
-    icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
+    icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" }, apple: "/apple-touch-icon.png" },
     formatDetection: { telephone: false, email: false },
   };
 }
 
 export const viewport: Viewport = {
-  themeColor: "#04060B",
-  colorScheme: "dark",
+  themeColor: "#DEE3E6",
+  colorScheme: "light",
 };
 
-// Annonce les animations avant le premier rendu (évite un flash), sauf si l'utilisateur
-// demande moins de mouvement. Filet de sécurité : si le JS des animations n'a pas pris
-// la main après 2,5 s, tout redevient visible.
-const motionBoot = `(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('js-motion')},2500)})()`;
+// Annonce l'animation des fils avant le premier rendu (évite un flash). Filet de sécurité :
+// si components/Reveal.tsx n'a pas pris la main après 2,5 s, tous les fils sont en place.
+const motionBoot = `(function(){var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!d.classList.contains('js-ready'))d.classList.remove('js')},2500)})()`;
 
 export default async function LocaleLayout({ children, params }: Props & { children: React.ReactNode }) {
   const { locale } = await params;

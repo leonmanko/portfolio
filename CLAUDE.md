@@ -5,42 +5,40 @@ Site portfolio personnel, bilingue français / anglais, pour Léon Manko Mwamba
 
 ## Fichiers de référence (à lire avant de coder)
 
-- `docs/DESIGN.md` : la spécification visuelle complète (couleurs, typographie, sections, globe, animations, mobile).
+- `docs/DESIGN.md` : le système visuel (idée du câble, couleurs, typographie, fils, animations, mobile).
 - `content/fr.json` et `content/en.json` : TOUT le texte du site. Aucune autre source de texte.
-- `design/hero-reference.html` : la maquette validée du hero, à ouvrir dans un navigateur. C'est la référence visuelle.
-- `design/globe-topo-reference.js` : les algorithmes de la maquette (globe en points, arcs, carte topographique).
+- `design/` : archive de la première maquette (globe, fond noir). Ne fait plus référence.
 
 ## Règles non négociables
 
 1. **Aucun contenu inventé.** Pas de chiffre, de client, de témoignage, de projet ou de compétence qui ne soit pas dans `content/*.json`. S'il manque une info, laisse un TODO visible dans le code et signale-le.
 2. **Parité FR / EN.** Chaque texte existe dans les deux langues. Les clés de `fr.json` et `en.json` doivent rester identiques.
 3. **Slogan fixe** : « J'écris le code. Je câble le réseau. » / « I write the code. I wire the network. » Ne pas le reformuler.
-4. **Couleurs à rôle unique** (voir DESIGN.md) : bleu `#3B7BFF` = interactif et technique ; cuivre `#E39462` = lieux uniquement (Lubumbashi, Kolwezi). Pas d'autre couleur d'accent.
+4. **Couleurs à rôle unique** (voir DESIGN.md) : les couleurs vives appartiennent aux huit fils (norme T568B). Un fil mène à une entrée ou la désigne, il n'est jamais décoratif. Pas d'autre couleur d'accent.
 5. **Interdits visuels** : dégradés violet/bleu, effets de verre (glassmorphism, backdrop-blur), ombres lumineuses (glow), icônes dans des cercles, décor sans signification, textes génériques (« passionné par l'innovation »…).
 6. **Accessibilité** : contraste AA minimum (4,5:1 pour le texte normal), focus clavier visible, navigation complète au clavier, `prefers-reduced-motion` respecté partout, attributs `lang` corrects.
-7. **Performance** : le site doit rester rapide sur une connexion mobile en RDC. Budget en section « Performance » de DESIGN.md. La 3D se charge après le contenu et a un repli sans WebGL.
-8. **Projets sans images pour l'instant** : les cartes de projets sont en texte seul. Le champ `image` existe déjà (valeur `null`) : quand une image sera ajoutée, la carte doit l'afficher sans modifier le composant.
+7. **Performance** : le site doit rester rapide sur une connexion mobile en RDC. Budget en section « Performance » de DESIGN.md. Pas de 3D ni de bibliothèque d'animation.
+8. **Projets sans images pour l'instant** : les projets sont en texte seul. Le champ `image` existe déjà (valeur `null`) : quand une image sera ajoutée, l'entrée doit l'afficher sans modifier le composant.
 9. **Coût zéro** : pas de service payant, pas de backend, pas de base de données. Site statique (`output: 'export'`).
 
 ## Stack technique
 
 - Next.js (dernière version stable, App Router) + TypeScript strict.
-- Styles : CSS Modules ou Tailwind CSS (au choix, mais les couleurs et tailles viennent des variables CSS de DESIGN.md).
-- Polices via `next/font/google` (auto-hébergées au build) : Unbounded, Instrument Serif, Space Grotesk, JetBrains Mono.
-- 3D : three.js (directement, ou via @react-three/fiber si plus simple), chargé en `dynamic import` côté client uniquement.
-- Animations : GSAP + ScrollTrigger. Défilement fluide : Lenis (désactivé si reduced-motion).
-- Données géographiques du globe : `world-atlas` (land-110m) + `topojson-client` + `d3-geo`, utilisés dans un SCRIPT DE BUILD qui génère `public/data/globe-dots.json`. Rien de tout ça n'est envoyé au navigateur.
+- Styles : CSS Modules. Les couleurs et les tailles viennent de `app/tokens.css`, les règles communes de `app/base.css` et `app/globals.css`.
+- Polices : Antonio et Sofia Sans, fichiers locaux dans `app/fonts/` via `next/font/local` (SIL OFL).
+- Animations : CSS et `IntersectionObserver` (`components/Reveal.tsx`), rien si reduced-motion.
 - i18n : routes `/fr` et `/en` (segment `[locale]`, `generateStaticParams`), dictionnaires = `content/*.json`. `/` redirige vers `/fr`.
 
-## Structure attendue
+## Structure
 
 ```
-app/[locale]/layout.tsx, page.tsx
-components/  (Header, Hero, Globe, Marquee, About, Experience, Projects, ProjectCard, Stack, Contact, Footer, TopoBackground, Grain)
-content/     fr.json, en.json (copiés depuis ce kit)
-lib/         i18n.ts, motion.ts
-scripts/     build-globe-dots.mjs, build-topo.mjs
-public/data/ globe-dots.json, topo.svg (générés)
+app/         tokens.css, base.css, globals.css, fonts/
+app/[locale]/layout.tsx, page.tsx, opengraph-image.tsx
+components/  Header, LogoMark, Hero, Legs, About, Experience, Projects, ProjectRun, Stack, Contact, LocalTime, Footer, MobileBar, Reveal
+content/     fr.json, en.json
+lib/         i18n.ts, wires.ts (ordre des huit fils), section.ts, fonts.ts
+scripts/     check-i18n.mjs
+public/brand/ les déclinaisons du logo
 ```
 
 ## Commandes
@@ -48,7 +46,6 @@ public/data/ globe-dots.json, topo.svg (générés)
 - `npm run dev` : développement
 - `npm run build` : build statique (doit passer sans erreur ni warning TypeScript)
 - `npm run lint`
-- `npm run data` : régénère `globe-dots.json` et `topo.svg`
 
 ## Définition de « terminé » pour chaque étape
 

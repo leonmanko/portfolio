@@ -1,43 +1,27 @@
-.head {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  max-width: 1100px;
-  margin-bottom: 56px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-}
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 28px 28px 32px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.name { color: var(--text-3); }
-.items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.chip {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  color: var(--text);
-  min-height: 34px;
-  padding: 4px 14px;
-}
+.stack { margin-top: var(--space-3xl); padding-block: var(--space-3xl); background: var(--color-ink); color: var(--color-on-dark); }
+.title { max-width: 18ch; font-size: var(--text-section); line-height: 1.1; }
+.panel { margin-top: var(--space-2xl); }
+.group { position: relative; padding: 0 0 var(--space-xl) var(--space-xl); }
+/* Téléphone : une seule pile, dont le fil change de couleur à chaque couche. */
+.drop { position: absolute; inset: 0 auto 0 0; width: var(--wire-thin); background: var(--c); border-left: 5px solid var(--s); }
+.group:last-child { padding-bottom: 0; }
+.name { font-size: var(--text-title); line-height: 1.25; }
+.items { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); margin-top: var(--space-xs); color: var(--color-on-dark-2); }
 
-@media (max-width: 1023px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .head { margin-bottom: 40px; }
-}
-@media (max-width: 767px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
-  .group { padding: 24px 20px 28px; }
+/* Ordinateur : le répartiteur. Les fils arrivent de la droite et descendent chacun sur leur groupe. */
+@media (min-width: 64rem) {
+  .stack { margin-top: var(--space-4xl); padding-block: var(--space-3xl) var(--space-4xl); }
+  .title { max-width: none; font-size: var(--text-statement); }
+  .panel { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--space-lg); }
+  .group { padding: calc(6 * var(--pitch) + var(--space-2xl)) 0 0; }
+  .drop {
+    /* du groupe jusqu'au bord de l'écran, par-dessus les colonnes suivantes */
+    top: calc(var(--k) * var(--pitch)); right: calc((var(--k) - 5) * (100% + var(--space-lg)) + var(--bleed)); bottom: auto; width: auto; height: calc((6 - var(--k)) * var(--pitch) + var(--space-xl)); background: none;
+    border: solid var(--c); border-width: var(--wire) 0 0 var(--wire); border-top-left-radius: calc(var(--wire) + var(--space-sm));
+  }
+  .drop::before {
+    content: ""; position: absolute; inset: calc(-1 * var(--wire)) 0 0 calc(-1 * var(--wire));
+    border: solid var(--s); border-width: var(--stripe) 0 0 var(--stripe); border-top-left-radius: calc(var(--wire) + var(--space-sm));
+  }
+  .items { display: grid; gap: var(--space-xs); margin-top: var(--space-md); }
 }
