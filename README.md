@@ -64,9 +64,39 @@ L'image s'affiche dans l'entrée du projet, sans autre modification.
 
 ## Mise en ligne
 
-Le site est prévu pour Vercel (offre Hobby, gratuite) : importer le dépôt GitHub sur vercel.com, sans aucun réglage particulier. `vercel.json` redirige `/` vers `/fr`.
+Le site est statique : il peut être publié chez Vercel, chez Cloudflare Pages, ou chez les deux à la fois. Les deux offres sont gratuites, et chaque envoi sur la branche `main` met le site à jour.
 
-L'adresse publique utilisée dans le SEO (sitemap, Open Graph, données structurées) vient de la variable d'environnement `NEXT_PUBLIC_SITE_URL`, par défaut `https://leonmanko.vercel.app`.
+### Vercel
+
+Importer le dépôt GitHub sur vercel.com, sans réglage particulier. `vercel.json` redirige `/` vers `/fr`.
+
+### Cloudflare Pages
+
+Utile parce que les adresses en `.vercel.app` ne répondent pas depuis certaines connexions.
+
+1. Créer un compte gratuit sur https://dash.cloudflare.com, puis ouvrir **Workers & Pages**.
+2. Choisir **Create application**. En bas de la page, suivre le lien vers **Pages**, puis **Import an existing Git repository**.
+3. Autoriser GitHub pour le dépôt `portfolio` seulement, le sélectionner, puis **Begin setup**.
+4. Remplir le formulaire :
+
+| Champ | Valeur |
+| --- | --- |
+| Project name | `leonmanko` (donne l'adresse `leonmanko.pages.dev`, si le nom est libre) |
+| Production branch | `main` |
+| Framework preset | Next.js (Static HTML Export) |
+| Build command | `npm run build` |
+| Build directory | `out` |
+| Variable d'environnement | `NEXT_PUBLIC_SITE_URL` = `https://leonmanko.pages.dev` |
+
+5. Cliquer sur **Save and Deploy**.
+
+Si Cloudflare attribue une autre adresse, corriger `NEXT_PUBLIC_SITE_URL` puis relancer le déploiement.
+
+Les réglages sont dans `public/_redirects` (redirections), `public/_headers` (types de fichiers et cache) et `.node-version` (version de Node.js). Une redirection ajoutée dans `vercel.json` doit l'être aussi dans `public/_redirects`.
+
+### Adresse publique
+
+L'adresse utilisée pour le référencement et l'aperçu des liens partagés vient de la variable `NEXT_PUBLIC_SITE_URL`, par défaut `https://leonmanko.vercel.app`. Si le site est publié aux deux endroits, donner la même valeur aux deux : les moteurs de recherche sauront quelle adresse est la principale.
 
 ## Licences
 

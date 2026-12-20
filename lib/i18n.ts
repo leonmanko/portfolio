@@ -105,7 +105,7 @@ export function getDictionary(locale: Locale): Dictionary {
 
 export const otherLocale = (locale: Locale): Locale => (locale === "fr" ? "en" : "fr");
 
-/** URL publique du site (Vercel). Surchargée par NEXT_PUBLIC_SITE_URL si définie. */
+/** URL publique du site (Vercel par défaut). Surchargée par NEXT_PUBLIC_SITE_URL si définie. */
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://leonmanko.vercel.app").replace(/\/$/, "");
 
 /** Liens externes du profil, tirés des contenus (aucune URL en dur ailleurs). */

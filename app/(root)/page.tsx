@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { defaultLocale, getDictionary, siteUrl } from "@/lib/i18n";
 
-// Sur Vercel, vercel.json redirige déjà « / » vers « /fr » côté serveur.
+// « / » est déjà redirigé vers « /fr » côté serveur : vercel.json (Vercel), public/_redirects (Cloudflare).
 // Cette page sert de repli partout ailleurs (aperçu local de out/, autre hébergeur).
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
